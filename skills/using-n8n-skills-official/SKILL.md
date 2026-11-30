@@ -79,6 +79,8 @@ Invoke via the Skill tool. Trigger column = when to invoke.
 | `n8n-credentials-and-security-official` | Any auth, API key, or token mention. Credential system, custom credentials, HTTP Request with official creds |
 | `n8n-binary-and-data-official` | Files, images, attachments. Binary handling patterns, agent-tool boundary, CDN requirement for chat surfaces |
 | `n8n-data-tables-official` | Data Tables: schemas, default columns (id/createdAt/updatedAt), no-FK relational design, dedup, the no-JSON-only-primitives rule, the SDK-vs-UI manual-mapping quirk |
+| `n8n-memory-optimization-official` | Out-of-memory executions, heap limits, or large payloads. Identify which node retains the data and verify the change. |
+| `n8n-workflow-tidy-up-official` | Tidy an existing workflow canvas, fix overlapping notes, or document it for handoff. Preserve branch order when moving nodes. |
 | `n8n-debugging-official` | Errors, unexpected behavior, "this isn't working". Believe the user, check parameters, fetch n8n source from GitHub |
 
 ## n8n MCP tools (compact reference)

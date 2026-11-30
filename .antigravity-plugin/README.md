@@ -1,6 +1,6 @@
 # n8n for Google Antigravity
 
-Build, test, and manage n8n workflows with the 15 official skills and your instance MCP server.
+Build, test, and manage n8n workflows with the 17 official skills and your instance MCP server.
 
 ## Requirements
 
