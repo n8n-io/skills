@@ -11,7 +11,7 @@ Use a current Antigravity release and an n8n instance with **Settings > Instance
 Building from source requires Node.js 22 or later. The installed plugin has no Node.js runtime dependency.
 
 ```bash
-git clone https://github.com/n8n-io/skills.git
+git clone https://github.com/ratheesh-aot/n8n-skills.git
 cd skills
 node .antigravity-plugin/build.mjs
 agy plugin validate --strict dist/antigravity

@@ -1,0 +1,61 @@
+{
+  "name": "CHW WIL Trigger (button) to Edit Fields",
+  "nodes": [
+    {
+      "id": "5f1c0a20-0000-4000-8000-000000000001",
+      "name": "WIL Trigger",
+      "type": "CUSTOM.wilTrigger",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {
+        "displayLabel": "Start review",
+        "acceptedSources": ["button"],
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            { "name": "requestId", "type": "string" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5f1c0a20-0000-4000-8000-000000000002",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [240, 300],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5f1c0a20-0000-4000-8000-000000000101",
+              "name": "requestId",
+              "value": "={{ $json.input.requestId }}",
+              "type": "string"
+            },
+            {
+              "id": "5f1c0a20-0000-4000-8000-000000000102",
+              "name": "startedBy",
+              "value": "={{ $json.actor.email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "WIL Trigger": {
+      "main": [
+        [
+          { "node": "Edit Fields", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

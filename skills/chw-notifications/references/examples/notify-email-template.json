@@ -1,0 +1,58 @@
+{
+  "name": "CHW Notify - send templated email",
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {}
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Notify",
+      "type": "CUSTOM.notify",
+      "typeVersion": 1,
+      "position": [480, 300],
+      "parameters": {
+        "resource": "send",
+        "operation": "sendEmail",
+        "emailPayload": {
+          "recipients": {
+            "to": ["reviewer@example.gov.bc.ca"]
+          },
+          "templateId": "00000000-0000-0000-0000-000000000000",
+          "params": {
+            "firstName": "Alice",
+            "permitNumber": "PRM-0001"
+          }
+        },
+        "preview": true
+      },
+      "credentials": {
+        "notifyApi": {
+          "id": "REPLACE_ME",
+          "name": "Notify API account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

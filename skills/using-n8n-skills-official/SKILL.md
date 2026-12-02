@@ -57,6 +57,7 @@ These rationalizations cause skills to be skipped. If you catch yourself thinkin
 | "I'll fan out these three slow steps to run in parallel" | Invoke `n8n-workflow-lifecycle-official` and read the Execution model section. n8n executes fan-out branches sequentially (top-to-bottom by Y-position), not concurrently. For real concurrency, see `n8n-loops-official` and `n8n-subworkflows-official` (`mode: 'each'` + `waitForSubWorkflow: false`). |
 | "User said which project, I'll just build it" | Invoke `n8n-workflow-lifecycle-official`. Project is not folder. Ask about folder placement BEFORE building. `create_folder` works on a registered instance. If the folder tools are absent, the instance isn't registered, and folders are blocked in the UI too, so the user must register it first (free Community-edition registration in Settings), not create the folder by hand. |
 | "I'll just run `test_workflow` to see what happens" | Invoke `n8n-workflow-lifecycle-official` `references/TESTING.md`. `test_workflow` mocks the trigger only. Slack sends, DB writes, payments all fire for real. Ask the user first when downstreams have side effects. |
+| "This is a BC Gov workflow, I'll use HTTP Request for CHEFS / WIL / Notify / SharePoint" | Invoke `using-chw-custom-nodes`. The CHW platform has `CUSTOM.*` nodes for these services; a wrong type prefix imports as an unknown node. |
 
 **The meta-skill (this document) tells you WHICH skill applies. The Skill tool loads the actual rules.** Reading the meta-skill once at session start is not a substitute for invoking the skill at the moment of decision.
 
@@ -80,6 +81,7 @@ Invoke via the Skill tool. Trigger column = when to invoke.
 | `n8n-binary-and-data-official` | Files, images, attachments. Binary handling patterns, agent-tool boundary, CDN requirement for chat surfaces |
 | `n8n-data-tables-official` | Data Tables: schemas, default columns (id/createdAt/updatedAt), no-FK relational design, dedup, the no-JSON-only-primitives rule, the SDK-vs-UI manual-mapping quirk |
 | `n8n-debugging-official` | Errors, unexpected behavior, "this isn't working". Believe the user, check parameters, fetch n8n source from GitHub |
+| `using-chw-custom-nodes` | Any workflow on the BC Gov Common Hosted Workflow (CHW) platform, or any CHEFS, WIL, CDOGS, Notify, DevX, SharePoint Sites.Selected, OIDC Token or `CUSTOM.*` node. Routes to the `chw-*` skills |
 
 ## n8n MCP tools (compact reference)
 

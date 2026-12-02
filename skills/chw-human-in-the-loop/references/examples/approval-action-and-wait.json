@@ -1,0 +1,128 @@
+{
+  "name": "CHW approval: createAndWait to group, branch on decision, notify submitter",
+  "nodes": [
+    {
+      "id": "5f1c0a10-0000-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {}
+    },
+    {
+      "id": "5f1c0a10-0000-4000-8000-000000000002",
+      "name": "Request Approval",
+      "type": "CUSTOM.workflowInteractionLayer",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "resource": "action",
+        "operation": "createAndWait",
+        "actorId": "reviewers",
+        "actorType": "group",
+        "actionType": "getapproval",
+        "actionTitle": "Review request",
+        "approvalHtml": "<h3>Review required</h3><p>Approve or reject this request.</p>",
+        "approvalOptions": {
+          "option": [
+            { "label": "Approve" },
+            { "label": "Reject" }
+          ]
+        }
+      },
+      "credentials": {
+        "workflowInteractionLayerApi": {
+          "id": "REPLACE_ME",
+          "name": "Workflow Interaction Layer API"
+        }
+      }
+    },
+    {
+      "id": "5f1c0a10-0000-4000-8000-000000000003",
+      "name": "Decision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [480, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5f1c0a10-0000-4000-8000-000000000101",
+              "leftValue": "={{ $json.option }}",
+              "rightValue": "Approve",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5f1c0a10-0000-4000-8000-000000000004",
+      "name": "Notify Submitter",
+      "type": "CUSTOM.workflowInteractionLayer",
+      "typeVersion": 1,
+      "position": [720, 200],
+      "parameters": {
+        "resource": "message",
+        "operation": "create",
+        "actorId": "={{ $('Manual Trigger').first().json.submitterEmail }}",
+        "actorType": "user",
+        "title": "Request approved",
+        "body": "Your request was approved by the reviewers group."
+      },
+      "credentials": {
+        "workflowInteractionLayerApi": {
+          "id": "REPLACE_ME",
+          "name": "Workflow Interaction Layer API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          { "node": "Request Approval", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Request Approval": {
+      "main": [
+        [
+          { "node": "Decision", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Decision": {
+      "main": [
+        [
+          { "node": "Notify Submitter", "type": "main", "index": 0 }
+        ],
+        []
+      ]
+    }
+  },
+  "pinData": {
+    "Manual Trigger": [
+      {
+        "json": {
+          "submitterEmail": "submitter@example.gov.bc.ca"
+        }
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

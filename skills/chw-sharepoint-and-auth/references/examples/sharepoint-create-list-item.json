@@ -1,0 +1,75 @@
+{
+  "name": "Example: create SharePoint list item",
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Create SharePoint Item",
+      "type": "CUSTOM.siteSelectedSharepoint",
+      "typeVersion": 1,
+      "position": [260, 0],
+      "parameters": {
+        "resource": "item",
+        "itemOperation": "create",
+        "site": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://example.sharepoint.com/sites/REPLACE_SITE"
+        },
+        "list": {
+          "__rl": true,
+          "mode": "name",
+          "value": "REPLACE_LIST"
+        },
+        "fieldInputMode": "fields",
+        "fieldEntries": {
+          "field": [
+            {
+              "column": "Title",
+              "value": "Referral 2026-001"
+            },
+            {
+              "column": "Requesting Officer",
+              "value": "reviewer@example.gov.bc.ca"
+            },
+            {
+              "column": "Date Received",
+              "value": "2026-01-15"
+            }
+          ]
+        },
+        "refreshCache": false
+      },
+      "credentials": {
+        "siteSelectedSharepointOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Site Selected SharePoint OAuth2 API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Create SharePoint Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

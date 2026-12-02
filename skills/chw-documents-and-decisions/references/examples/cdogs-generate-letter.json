@@ -1,0 +1,43 @@
+{
+  "name": "CHW CDOGS generate letter example",
+  "nodes": [
+    {
+      "id": "2b3c4d5e-0000-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "2b3c4d5e-0000-4000-8000-000000000002",
+      "name": "CDOGS",
+      "type": "CUSTOM.cdogs",
+      "typeVersion": 1,
+      "position": [220, 0],
+      "parameters": {
+        "baseUrl": "https://cdogs.example.gov.bc.ca/api/v2",
+        "operation": "generateFromExisting",
+        "templateHash": "REPLACE_WITH_TEMPLATE_HASH",
+        "data": "{\n  \"applicantName\": \"Jane Smith\",\n  \"decision\": \"Approved\",\n  \"fee\": 25\n}",
+        "enableFormatters": false,
+        "convertTo": "pdf",
+        "reportName": "decision-letter",
+        "outputBinaryPropertyName": "data"
+      },
+      "credentials": {
+        "cdogsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "CDOGS OAuth2 API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "CDOGS", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "meta": { "templateCredsSetupCompleted": false }
+}

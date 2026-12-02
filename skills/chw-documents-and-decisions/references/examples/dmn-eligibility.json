@@ -1,0 +1,117 @@
+{
+  "name": "CHW DMN eligibility example",
+  "nodes": [
+    {
+      "id": "1a2b3c4d-0000-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "1a2b3c4d-0000-4000-8000-000000000002",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1a2b3c4d-0000-4000-8000-000000000010",
+              "name": "applicantAge",
+              "value": 70,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1a2b3c4d-0000-4000-8000-000000000003",
+      "name": "DMN Decision Table",
+      "type": "CUSTOM.dmnDecisionTable",
+      "typeVersion": 1,
+      "position": [440, 0],
+      "parameters": {
+        "tableSource": "manual",
+        "decisionId": "eligibility",
+        "tableVersion": "1.0",
+        "hitPolicy": "UNIQUE",
+        "collectAggregation": "NONE",
+        "inputs": {
+          "definitions": [
+            { "name": "applicantAge", "type": "number", "value": "" }
+          ]
+        },
+        "outputs": {
+          "definitions": [
+            { "name": "program", "type": "string" },
+            { "name": "fee", "type": "number" }
+          ]
+        },
+        "rules": {
+          "entries": [
+            {
+              "description": "Seniors pay no fee",
+              "inputEntries": {
+                "values": [{ "inputName": "applicantAge", "expression": ">= 65" }]
+              },
+              "outputEntries": {
+                "values": [
+                  { "outputName": "program", "value": "seniors" },
+                  { "outputName": "fee", "value": "0" }
+                ]
+              }
+            },
+            {
+              "description": "Minors pay no fee",
+              "inputEntries": {
+                "values": [{ "inputName": "applicantAge", "expression": "< 18" }]
+              },
+              "outputEntries": {
+                "values": [
+                  { "outputName": "program", "value": "youth" },
+                  { "outputName": "fee", "value": "0" }
+                ]
+              }
+            },
+            {
+              "description": "Adults 18 to 64 inclusive",
+              "inputEntries": {
+                "values": [{ "inputName": "applicantAge", "expression": "[18..64]" }]
+              },
+              "outputEntries": {
+                "values": [
+                  { "outputName": "program", "value": "standard" },
+                  { "outputName": "fee", "value": "25" }
+                ]
+              }
+            }
+          ]
+        },
+        "noMatchBehavior": "default",
+        "defaultOutputs": {
+          "definitions": [
+            { "outputName": "program", "value": "review" },
+            { "outputName": "fee", "value": "null" }
+          ]
+        },
+        "outputMode": "single",
+        "resultKey": "decision"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Edit Fields", "type": "main", "index": 0 }]]
+    },
+    "Edit Fields": {
+      "main": [[{ "node": "DMN Decision Table", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "meta": { "templateCredsSetupCompleted": false }
+}

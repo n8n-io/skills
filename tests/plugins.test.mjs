@@ -70,7 +70,7 @@ test('the bundle preserves every shared skill file byte for byte', () => {
     expect(readFileSync(join(bundle, target)), file).toEqual(content);
   }
   expect(read('skills/using-n8n-skills-official/SKILL.md')).toContain('[PROTOCOL.md](PROTOCOL.md)');
-  expect(walk(join(bundle, 'skills')).filter((file) => basename(file) === 'SKILL.md')).toHaveLength(15);
+  expect(walk(join(bundle, 'skills')).filter((file) => basename(file) === 'SKILL.md')).toHaveLength(21);
 });
 
 test('building the bundle does not modify the source skills', () => {
